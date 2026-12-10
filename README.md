@@ -8,7 +8,10 @@ I manage service-business operations, identify business needs and data gaps, and
 The time reduction is an author-reported result from the wider BI engagement. [Outcome and scope notes](https://github.com/dogantunagerguz/driving-school-targeting-and-finance/blob/main/docs/story.md#operational-delivery-notes).
 
 **Berlin · Authorized to work in Germany · M.A. International Management**<br>
-Open to junior, graduate and trainee roles in BI, data, operations and process improvement.
+Open to junior, graduate and trainee roles in business intelligence, data analysis, process improvement and operations planning.
+
+- **BI & Reporting** · [Customer segmentation in Power BI](#travel-customer-analysis) · [SQL model and validation results](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/sql/RESULTS.md)
+- **Process Analysis & Operations Planning** · [Weekly reporting improvement](https://github.com/dogantunagerguz/driving-school-targeting-and-finance/blob/main/docs/story.md#operational-delivery-notes) · [Stock allocation with Python and Gurobi](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/optimization/README.md)
 
 [How I work](docs/working-approach.md) · [Technical evidence](#technical-evidence) · [LinkedIn](https://linkedin.com/in/dogantunagerguz)
 
