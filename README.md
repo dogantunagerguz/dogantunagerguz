@@ -1,17 +1,19 @@
 # Dogan Tuna Gerguz
 
-**Industrial Engineer (Wirtschaftsingenieurwesen) · Business Operations · BI & Data Analytics**
+**Junior BI & Reporting Analyst · Power BI & SQL · Industrial Engineer**
 
-I manage service-business operations, identify business needs and data gaps, and develop analyses that guide daily decisions.
+I build Power BI reports for sales and operations teams. I am looking for junior, graduate and trainee roles where I can build data models and check the figures people use to make decisions.
 
-**At a glance:** **3 business lines** · **7 → 2 hours/week** reporting effort · **Microsoft PL-300**<br>
-The time reduction is an author-reported result from the wider BI engagement. [Outcome and scope notes](https://github.com/dogantunagerguz/driving-school-targeting-and-finance/blob/main/docs/story.md#operational-delivery-notes).
+**Berlin · Authorized to work in Germany**
 
-**Berlin · Authorized to work in Germany · M.A. International Management**<br>
-Open to junior, graduate and trainee roles in business intelligence, data analysis, process improvement and operations planning.
+| Focus | Examples from my work |
+|---|---|
+| **BI, reporting and data quality** | I used Power Query and DAX to segment about 4,500 customer records across two branches. In a separate SQL demo, all 48 synthetic reservations matched after the joins. [Power BI project](https://github.com/dogantunagerguz/travel-agency-customer-segmentation) · [SQL validation](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/sql/RESULTS.md#pipeline-reconciliation) · [BI skills and credentials](#bi-skills-and-credentials) |
+| **Process analysis and operations planning** | My B.Sc. in Industrial Engineering and M.A. in International Management inform how I define decisions and constraints. For my thesis, I evaluated four types of risk in ten tender documents. In a separate retail case, my Python/Gurobi model allocated 24,610 units across 621 store–item pairs. [Master’s thesis](https://github.com/dogantunagerguz/mypowerbianalysis/blob/main/projects/ai-procurement-risk/README.md) · [Stock allocation](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/optimization/README.md) |
 
-- **BI & Reporting** · [Customer segmentation in Power BI](#travel-customer-analysis) · [SQL model and validation results](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/sql/RESULTS.md)
-- **Process Analysis & Operations Planning** · [Weekly reporting improvement](https://github.com/dogantunagerguz/driving-school-targeting-and-finance/blob/main/docs/story.md#operational-delivery-notes) · [Stock allocation with Python and Gurobi](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/optimization/README.md)
+In one renewal process, staff needed to decide whom to call next. I grouped records by renewal date. Staff log call outcomes in Microsoft 365 and the next Power BI Service refresh updates the open list for their next round. [Renewal workflow](https://github.com/dogantunagerguz/psychotechnical-renewal-tracker/blob/main/docs/decision-workflow.md#operational-flow)
+
+Across three business lines, I standardised reporting for three department managers using shared DAX measures. My project records put weekly reporting effort at about two hours, down from seven. [Outcome and scope notes](https://github.com/dogantunagerguz/driving-school-targeting-and-finance/blob/main/docs/story.md#operational-delivery-notes)
 
 [How I work](docs/working-approach.md) · [Technical evidence](#technical-evidence) · [LinkedIn](https://linkedin.com/in/dogantunagerguz)
 
@@ -128,9 +130,14 @@ These checks validate the public companions and demo sources. They do not run Po
 
 **Forecasting:** Stocked-day baseline; format × category lift; 12-promotion backtest; interval and order rule | [Code](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/forecast_p19.py) · [Notebook](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/claims_analysis.ipynb) · [Memo](https://github.com/dogantunagerguz/promotion-demand-forecast/blob/main/docs/memo.pdf) |
 
-**Certificates:**
-- Microsoft Certified: Power BI Data Analyst Associate
-- [IBM / Coursera: Databases and SQL for Data Science with Python](https://coursera.org/verify/YBWV668PB596)
-- M.A. International Management · B.Sc. Industrial Engineering
+### BI skills and credentials
+
+| Qualification | Project evidence |
+|---|---|
+| [Microsoft Certified: Power BI Data Analyst Associate (PL-300)](https://learn.microsoft.com/en-us/users/doantunagerguz-9677/credentials/ff0228d54751d69f) | Power Query hotel-name matching and five DAX customer segments for sales staff. [Segmentation rules](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/docs/dashboard.md#how-the-segmentation-is-defined) |
+| DataCamp SQL Associate | Customer, hotel and date dimensions joined to a booking fact table and reconciled to source rows. [SQL results](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/sql/RESULTS.md#pipeline-reconciliation) |
+| PCAP – Certified Associate Python Programmer | Python combines monthly booking exports and derives the booking month from each filename. [Preparation script](https://github.com/dogantunagerguz/travel-agency-customer-segmentation/blob/main/src/merger.py) |
+
+Additional coursework · [IBM / Coursera · Databases and SQL for Data Science with Python](https://coursera.org/verify/YBWV668PB596).
 
 **Languages:** Turkish (native) · English (C1) · German (B2)
