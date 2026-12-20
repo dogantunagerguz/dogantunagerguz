@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Dispatch" targetNamespace="https://github.com/dogantunagerguz/dogantunagerguz/dispatch">
+  <bpmn:collaboration id="Checks" name="Alternative dispatch KPI definitions">
+    <bpmn:participant id="First_Pool" processRef="First_Process" name="Initial rule · First dispatch"/>
+    <bpmn:participant id="Full_Pool" processRef="Full_Process" name="Proposed rule · Full quantity"/>
+  </bpmn:collaboration>
+  <bpmn:process id="First_Process" name="Initial rule · First dispatch" isExecutable="false">
+    <bpmn:documentation>Illustrative order-level KPI check on synthetic data. Use BASE weeks 1 to 20. Exclude cancellations and orders due after 28 June 2026 at 23:59 UTC. No shipment means zero units. All recorded dispatch quantities are positive.</bpmn:documentation>
+    <bpmn:startEvent id="First_Start" name="One order">
+      <bpmn:outgoing>First_A</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="First_Scope" name="Check BASE weeks 1–20, cancellation and due date at cutoff">
+      <bpmn:incoming>First_A</bpmn:incoming>
+      <bpmn:outgoing>First_B</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="First_Eligible" name="Eligible?" gatewayDirection="Diverging" default="First_C">
+      <bpmn:incoming>First_B</bpmn:incoming>
+      <bpmn:outgoing>First_C</bpmn:outgoing>
+      <bpmn:outgoing>First_D</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="First_Out" name="Excluded">
+      <bpmn:incoming>First_C</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="First_Measure" name="Find the first dispatch for this order">
+      <bpmn:incoming>First_D</bpmn:incoming>
+      <bpmn:outgoing>First_E</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="First_Decision" name="Any dispatch by the deadline?" gatewayDirection="Diverging" default="First_G">
+      <bpmn:incoming>First_E</bpmn:incoming>
+      <bpmn:outgoing>First_F</bpmn:outgoing>
+      <bpmn:outgoing>First_G</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="First_Pass" name="On time">
+      <bpmn:incoming>First_F</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="First_Fail" name="Late">
+      <bpmn:incoming>First_G</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="First_A" sourceRef="First_Start" targetRef="First_Scope"/>
+    <bpmn:sequenceFlow id="First_B" sourceRef="First_Scope" targetRef="First_Eligible"/>
+    <bpmn:sequenceFlow id="First_C" sourceRef="First_Eligible" targetRef="First_Out" name="No"/>
+    <bpmn:sequenceFlow id="First_D" sourceRef="First_Eligible" targetRef="First_Measure" name="Yes">
+      <bpmn:conditionExpression language="urn:sqlite:expression" xsi:type="bpmn:tFormalExpression">phase = 'BASE' AND week_no BETWEEN 1 AND 20 AND status &lt;&gt; 'CANCELLED' AND due_at &lt;= '2026-06-28 23:59'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="First_E" sourceRef="First_Measure" targetRef="First_Decision"/>
+    <bpmn:sequenceFlow id="First_F" sourceRef="First_Decision" targetRef="First_Pass" name="Yes">
+      <bpmn:conditionExpression language="urn:sqlite:expression" xsi:type="bpmn:tFormalExpression">first_dispatch_at IS NOT NULL AND first_dispatch_at &lt;= due_at</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="First_G" sourceRef="First_Decision" targetRef="First_Fail" name="No"/>
+  </bpmn:process>
+  <bpmn:process id="Full_Process" name="Proposed rule · Full quantity" isExecutable="false">
+    <bpmn:documentation>Illustrative order-level KPI check on synthetic data. Use BASE weeks 1 to 20. Exclude cancellations and orders due after 28 June 2026 at 23:59 UTC. Sum all issues at or before the deadline. Missing shipments contribute zero units.</bpmn:documentation>
+    <bpmn:startEvent id="Full_Start" name="One order">
+      <bpmn:outgoing>Full_A</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Full_Scope" name="Check BASE weeks 1–20, cancellation and due date at cutoff">
+      <bpmn:incoming>Full_A</bpmn:incoming>
+      <bpmn:outgoing>Full_B</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Full_Eligible" name="Eligible?" gatewayDirection="Diverging" default="Full_C">
+      <bpmn:incoming>Full_B</bpmn:incoming>
+      <bpmn:outgoing>Full_C</bpmn:outgoing>
+      <bpmn:outgoing>Full_D</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Full_Out" name="Excluded">
+      <bpmn:incoming>Full_C</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Full_Measure" name="Sum units issued by the deadline for this order">
+      <bpmn:incoming>Full_D</bpmn:incoming>
+      <bpmn:outgoing>Full_E</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Full_Decision" name="All ordered units dispatched?" gatewayDirection="Diverging" default="Full_G">
+      <bpmn:incoming>Full_E</bpmn:incoming>
+      <bpmn:outgoing>Full_F</bpmn:outgoing>
+      <bpmn:outgoing>Full_G</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Full_Pass" name="On time">
+      <bpmn:incoming>Full_F</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Full_Fail" name="Late">
+      <bpmn:incoming>Full_G</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Full_A" sourceRef="Full_Start" targetRef="Full_Scope"/>
+    <bpmn:sequenceFlow id="Full_B" sourceRef="Full_Scope" targetRef="Full_Eligible"/>
+    <bpmn:sequenceFlow id="Full_C" sourceRef="Full_Eligible" targetRef="Full_Out" name="No"/>
+    <bpmn:sequenceFlow id="Full_D" sourceRef="Full_Eligible" targetRef="Full_Measure" name="Yes">
+      <bpmn:conditionExpression language="urn:sqlite:expression" xsi:type="bpmn:tFormalExpression">phase = 'BASE' AND week_no BETWEEN 1 AND 20 AND status &lt;&gt; 'CANCELLED' AND due_at &lt;= '2026-06-28 23:59'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Full_E" sourceRef="Full_Measure" targetRef="Full_Decision"/>
+    <bpmn:sequenceFlow id="Full_F" sourceRef="Full_Decision" targetRef="Full_Pass" name="Yes">
+      <bpmn:conditionExpression language="urn:sqlite:expression" xsi:type="bpmn:tFormalExpression">sent_by_due &gt;= qty</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Full_G" sourceRef="Full_Decision" targetRef="Full_Fail" name="No"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Dispatch" name="Initial and proposed definitions">
+    <bpmndi:BPMNPlane id="Plane_Dispatch" bpmnElement="Checks">
+      <bpmndi:BPMNShape id="First_Pool_di" bpmnElement="First_Pool" isHorizontal="true">
+        <dc:Bounds x="20" y="86" width="1060" height="251"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Start_di" bpmnElement="First_Start">
+        <dc:Bounds x="94" y="166" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="71.0" y="211" width="80" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Scope_di" bpmnElement="First_Scope">
+        <dc:Bounds x="170" y="137" width="209" height="92"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Eligible_di" bpmnElement="First_Eligible" isMarkerVisible="true">
+        <dc:Bounds x="429" y="157" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="385.0" y="118" width="140" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Out_di" bpmnElement="First_Out">
+        <dc:Bounds x="438" y="260" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="410.0" y="303" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Measure_di" bpmnElement="First_Measure">
+        <dc:Bounds x="532" y="137" width="207" height="92"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Decision_di" bpmnElement="First_Decision" isMarkerVisible="true">
+        <dc:Bounds x="803" y="157" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="759.0" y="100" width="140" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Pass_di" bpmnElement="First_Pass">
+        <dc:Bounds x="978" y="166" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="950.0" y="211" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="First_Fail_di" bpmnElement="First_Fail">
+        <dc:Bounds x="812" y="260" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784.0" y="303" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="First_A_di" bpmnElement="First_A">
+        <di:waypoint x="128" y="183"/>
+        <di:waypoint x="170" y="183"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_B_di" bpmnElement="First_B">
+        <di:waypoint x="379" y="183"/>
+        <di:waypoint x="429" y="183"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_C_di" bpmnElement="First_C">
+        <di:waypoint x="455" y="209"/>
+        <di:waypoint x="455" y="260"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="226" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_D_di" bpmnElement="First_D">
+        <di:waypoint x="481" y="183"/>
+        <di:waypoint x="532" y="183"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="491" y="156" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_E_di" bpmnElement="First_E">
+        <di:waypoint x="739" y="183"/>
+        <di:waypoint x="803" y="183"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_F_di" bpmnElement="First_F">
+        <di:waypoint x="855" y="183"/>
+        <di:waypoint x="978" y="183"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="897" y="156" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="First_G_di" bpmnElement="First_G">
+        <di:waypoint x="829" y="209"/>
+        <di:waypoint x="829" y="260"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="839" y="226" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Full_Pool_di" bpmnElement="Full_Pool" isHorizontal="true">
+        <dc:Bounds x="20" y="354" width="1060" height="251"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Start_di" bpmnElement="Full_Start">
+        <dc:Bounds x="94" y="434" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="71.0" y="479" width="80" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Scope_di" bpmnElement="Full_Scope">
+        <dc:Bounds x="170" y="405" width="209" height="92"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Eligible_di" bpmnElement="Full_Eligible" isMarkerVisible="true">
+        <dc:Bounds x="429" y="425" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="385.0" y="386" width="140" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Out_di" bpmnElement="Full_Out">
+        <dc:Bounds x="438" y="528" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="410.0" y="571" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Measure_di" bpmnElement="Full_Measure">
+        <dc:Bounds x="532" y="405" width="207" height="92"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Decision_di" bpmnElement="Full_Decision" isMarkerVisible="true">
+        <dc:Bounds x="803" y="425" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="759.0" y="368" width="140" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Pass_di" bpmnElement="Full_Pass">
+        <dc:Bounds x="978" y="434" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="950.0" y="479" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Full_Fail_di" bpmnElement="Full_Fail">
+        <dc:Bounds x="812" y="528" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784.0" y="571" width="90" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Full_A_di" bpmnElement="Full_A">
+        <di:waypoint x="128" y="451"/>
+        <di:waypoint x="170" y="451"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_B_di" bpmnElement="Full_B">
+        <di:waypoint x="379" y="451"/>
+        <di:waypoint x="429" y="451"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_C_di" bpmnElement="Full_C">
+        <di:waypoint x="455" y="477"/>
+        <di:waypoint x="455" y="528"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="494" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_D_di" bpmnElement="Full_D">
+        <di:waypoint x="481" y="451"/>
+        <di:waypoint x="532" y="451"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="491" y="424" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_E_di" bpmnElement="Full_E">
+        <di:waypoint x="739" y="451"/>
+        <di:waypoint x="803" y="451"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_F_di" bpmnElement="Full_F">
+        <di:waypoint x="855" y="451"/>
+        <di:waypoint x="978" y="451"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="897" y="424" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Full_G_di" bpmnElement="Full_G">
+        <di:waypoint x="829" y="477"/>
+        <di:waypoint x="829" y="528"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="839" y="494" width="32" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
+

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="heading description">
+  <title id="heading">Dispatch checks for a synthetic order</title>
+  <desc id="description">Two alternative BPMN processes use the same eligibility rule. A non-cancelled BASE order from weeks 1 to 20 that is due by the cutoff is on time under the initial rule if any units left by its deadline. The proposed rule requires the full quantity by that deadline. The paths end at excluded, on time or late.</desc>
+  <defs>
+    <marker id="tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#38546b"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="660" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#163046" font-size="17" text-anchor="middle">
+    <text x="23" y="36" font-size="26" font-weight="bold" text-anchor="start">When does one order count as late?</text>
+    <text x="1077" y="34" font-size="16" fill="#006b63" text-anchor="end" font-weight="bold">BPMN 2.0  /  SYNTHETIC CASE</text>
+    <text x="23" y="66" font-size="17" fill="#425c6c" text-anchor="start">Each check uses the same cutoff of 28 June 2026 at 23:59 UTC. Dispatch at the exact deadline counts as on time.</text>
+    <rect x="20" y="86" width="1060" height="251" fill="#ffffff" stroke="#22425a" stroke-width="1.5"/>
+    <rect x="20" y="86" width="47" height="251" fill="#22425a"/>
+    <text x="0" y="0" transform="translate(49 211) rotate(-90)" font-size="17" fill="#ffffff" font-weight="bold">Initial rule · First dispatch</text>
+    <circle cx="111" cy="183" r="16" fill="white" stroke="#22425a" stroke-width="2"/>
+    <text x="111" y="226" font-size="17" font-weight="normal">One order</text>
+    <rect x="170" y="137" width="209" height="92" rx="12" fill="#f2f6fa" stroke="#22425a" stroke-width="2"/>
+    <text x="274.5" y="168" font-size="17">Check BASE weeks</text>
+    <text x="274.5" y="188" font-size="17">1–20, cancellation</text>
+    <text x="274.5" y="208" font-size="17">and due date at cutoff</text>
+    <path d="M455 157 l26 26 -26 26 -26 -26 Z" fill="#f2f6fa" stroke="#22425a" stroke-width="2"/>
+    <path d="M448 176 l14 14 M448 190 l14 -14" stroke="#22425a" stroke-width="3"/>
+    <text x="455" y="133" font-size="17" font-weight="bold">Eligible?</text>
+    <circle cx="455" cy="277" r="16" fill="white" stroke="#22425a" stroke-width="4"/>
+    <text x="455" y="318" font-size="17" font-weight="normal">Excluded</text>
+    <rect x="532" y="137" width="207" height="92" rx="12" fill="#f2f6fa" stroke="#22425a" stroke-width="2"/>
+    <text x="635.5" y="168" font-size="17">Find the first</text>
+    <text x="635.5" y="188" font-size="17">dispatch for</text>
+    <text x="635.5" y="208" font-size="17">this order</text>
+    <path d="M829 157 l26 26 -26 26 -26 -26 Z" fill="#f2f6fa" stroke="#22425a" stroke-width="2"/>
+    <path d="M822 176 l14 14 M822 190 l14 -14" stroke="#22425a" stroke-width="3"/>
+    <text x="829" y="115" font-size="17" font-weight="bold">Any dispatch</text>
+    <text x="829" y="135" font-size="17" font-weight="bold">by the deadline?</text>
+    <circle cx="995" cy="183" r="16" fill="white" stroke="#22425a" stroke-width="4"/>
+    <text x="995" y="226" font-size="17" font-weight="normal">On time</text>
+    <circle cx="829" cy="277" r="16" fill="white" stroke="#22425a" stroke-width="4"/>
+    <text x="829" y="318" font-size="17" font-weight="normal">Late</text>
+    <polyline points="128,183 170,183" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="379,183 429,183" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="455,209 455,260" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="481" y="239" font-size="16" fill="#425c6c">No</text>
+    <path d="M450 222 l10 -7" stroke="#38546b" stroke-width="1.7"/>
+    <polyline points="481,183 532,183" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="507" y="169" font-size="16" fill="#425c6c">Yes</text>
+    <polyline points="739,183 803,183" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="855,183 978,183" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="913" y="169" font-size="16" fill="#425c6c">Yes</text>
+    <polyline points="829,209 829,260" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="855" y="239" font-size="16" fill="#425c6c">No</text>
+    <path d="M824 222 l10 -7" stroke="#38546b" stroke-width="1.7"/>
+    <rect x="20" y="354" width="1060" height="251" fill="#ffffff" stroke="#006b63" stroke-width="1.5"/>
+    <rect x="20" y="354" width="47" height="251" fill="#006b63"/>
+    <text x="0" y="0" transform="translate(49 479) rotate(-90)" font-size="17" fill="#ffffff" font-weight="bold">Proposed rule · Full quantity</text>
+    <circle cx="111" cy="451" r="16" fill="white" stroke="#006b63" stroke-width="2"/>
+    <text x="111" y="494" font-size="17" font-weight="normal">One order</text>
+    <rect x="170" y="405" width="209" height="92" rx="12" fill="#eaf7f4" stroke="#006b63" stroke-width="2"/>
+    <text x="274.5" y="436" font-size="17">Check BASE weeks</text>
+    <text x="274.5" y="456" font-size="17">1–20, cancellation</text>
+    <text x="274.5" y="476" font-size="17">and due date at cutoff</text>
+    <path d="M455 425 l26 26 -26 26 -26 -26 Z" fill="#eaf7f4" stroke="#006b63" stroke-width="2"/>
+    <path d="M448 444 l14 14 M448 458 l14 -14" stroke="#006b63" stroke-width="3"/>
+    <text x="455" y="401" font-size="17" font-weight="bold">Eligible?</text>
+    <circle cx="455" cy="545" r="16" fill="white" stroke="#006b63" stroke-width="4"/>
+    <text x="455" y="586" font-size="17" font-weight="normal">Excluded</text>
+    <rect x="532" y="405" width="207" height="92" rx="12" fill="#eaf7f4" stroke="#006b63" stroke-width="2"/>
+    <text x="635.5" y="436" font-size="17">Sum units issued</text>
+    <text x="635.5" y="456" font-size="17">by the deadline</text>
+    <text x="635.5" y="476" font-size="17">for this order</text>
+    <path d="M829 425 l26 26 -26 26 -26 -26 Z" fill="#eaf7f4" stroke="#006b63" stroke-width="2"/>
+    <path d="M822 444 l14 14 M822 458 l14 -14" stroke="#006b63" stroke-width="3"/>
+    <text x="829" y="383" font-size="17" font-weight="bold">All ordered units</text>
+    <text x="829" y="403" font-size="17" font-weight="bold">dispatched?</text>
+    <circle cx="995" cy="451" r="16" fill="white" stroke="#006b63" stroke-width="4"/>
+    <text x="995" y="494" font-size="17" font-weight="normal">On time</text>
+    <circle cx="829" cy="545" r="16" fill="white" stroke="#006b63" stroke-width="4"/>
+    <text x="829" y="586" font-size="17" font-weight="normal">Late</text>
+    <polyline points="128,451 170,451" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="379,451 429,451" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="455,477 455,528" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="481" y="507" font-size="16" fill="#425c6c">No</text>
+    <path d="M450 490 l10 -7" stroke="#38546b" stroke-width="1.7"/>
+    <polyline points="481,451 532,451" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="507" y="437" font-size="16" fill="#425c6c">Yes</text>
+    <polyline points="739,451 803,451" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <polyline points="855,451 978,451" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="913" y="437" font-size="16" fill="#425c6c">Yes</text>
+    <polyline points="829,477 829,528" fill="none" stroke="#38546b" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="855" y="507" font-size="16" fill="#425c6c">No</text>
+    <path d="M824 490 l10 -7" stroke="#38546b" stroke-width="1.7"/>
+    <text x="22" y="641" text-anchor="start" font-size="16" fill="#425c6c">Eligible orders are due by cutoff, belong to BASE weeks 1–20 and have no cancellation. Each path classifies one order once.</text>
+  </g>
+</svg>
